@@ -9,7 +9,7 @@ Independent local proxy for Telegram. No system VPN required.
 
 | Platform / Платформа | Version / Версия | Download / Скачать |
 | --- | --- | --- |
-| Windows x64 | 0.2.2 Public Beta | [Portable EXE](https://github.com/art-devlab/art-proxy-downloads/releases/download/windows-v0.2.2/ART-Proxy-Windows-v0.2.2-Portable-r2-x64.exe) |
+| Windows x64 | 0.2.2 Public Beta | [Portable EXE](https://github.com/art-devlab/art-proxy-downloads/releases/download/windows-v0.2.2/ART.Proxy.exe) |
 | Android 7+ ARM64 | 0.2.0 Public Beta | [APK](https://github.com/art-devlab/art-proxy-downloads/releases/download/android-v0.2.0/ART-Proxy-Android-v0.2-ARM64.apk) |
 
 Windows: no installer required; first launch prepares local components. Unsigned beta, SmartScreen may show a warning. Do not disable system protection. Windows 11 x64; selected Windows 10 LTSC/Enterprise editions, others unverified.
