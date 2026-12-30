@@ -22,5 +22,36 @@
       if(!r.signatureVerified){const warning=document.createElement('div');warning.className='unsigned-warning';warning.textContent=p==='macos'?t.macWarning:t.unsignedWarning;details.append(warning)}
     }
   }
-  document.addEventListener('DOMContentLoaded',()=>{render();new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})});
+
+  function setupCarousel(){
+    const track=document.querySelector('[data-carousel-track]'),controls=document.querySelector('[data-carousel-controls]');
+    if(!track||!controls)return;
+    const prev=controls.querySelector('[data-carousel-prev]'),next=controls.querySelector('[data-carousel-next]'),count=controls.querySelector('[data-carousel-count]');
+    const cards=Array.from(track.querySelectorAll('.app-card')); if(!cards.length)return;
+    controls.hidden=false;
+    const reduced=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const max=()=>Math.max(0,track.scrollWidth-track.clientWidth);
+    const offsets=()=>{const l=track.getBoundingClientRect().left;return cards.map(card=>Math.max(0,Math.min(max(),track.scrollLeft+card.getBoundingClientRect().left-l-2)))};
+    function update(){
+      const x=track.scrollLeft, right=x+track.clientWidth, l=track.getBoundingClientRect().left;
+      const visible=cards.map((card,i)=>{const r=card.getBoundingClientRect(),a=r.left-l+x,b=r.right-l+x;return Math.min(right,b)-Math.max(x,a)>=r.width/2?i+1:null}).filter(v=>v!==null);
+      prev.disabled=x<=2;next.disabled=x>=max()-2;
+      count.textContent=(visible.length?(visible.length>1?visible[0]+'–'+visible[visible.length-1]:visible[0]):Math.round((x/max()||0)*(cards.length-1))+1)+' / '+cards.length;
+    }
+    function step(dir){
+      const x=track.scrollLeft, positions=[...new Set([0,...offsets(),max()])].sort((a,b)=>a-b);
+      const target=dir>0?(positions.find(p=>p>x+3)??max()):([...positions].reverse().find(p=>p<x-3)??0);
+      track.scrollTo({left:target,behavior:reduced()?'auto':'smooth'});
+    }
+    prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));
+    track.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);
+    track.addEventListener('keydown',e=>{if(e.target!==track)return; if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}else if(e.key==='Home'||e.key==='End'){e.preventDefault();track.scrollTo({left:e.key==='Home'?0:max(),behavior:reduced()?'auto':'smooth'})}});
+    // Mouse drag on cards (not links or selectable checksums); native touch scrolling.
+    let drag=null;
+    track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('a,button,input,select,textarea,code,[contenteditable]')||!(e.target===track||e.target.closest('.app-card')))return;e.preventDefault();drag={id:e.pointerId,x:e.clientX,scroll:track.scrollLeft,active:false};track.setPointerCapture(e.pointerId)});
+    track.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const d=e.clientX-drag.x;if(!drag.active&&Math.abs(d)>6){drag.active=true;track.classList.add('is-dragging')}if(drag.active){e.preventDefault();track.scrollLeft=drag.scroll-d}});
+    function end(e){if(!drag||drag.id!==e.pointerId)return;const active=drag.active;drag=null;track.classList.remove('is-dragging');if(track.hasPointerCapture(e.pointerId))track.releasePointerCapture(e.pointerId);if(active){const x=track.scrollLeft, target=[0,...offsets(),max()].reduce((a,b)=>Math.abs(a-x)<=Math.abs(b-x)?a:b);track.scrollTo({left:target,behavior:reduced()?'auto':'smooth'})}update()}
+    track.addEventListener('pointerup',end);track.addEventListener('pointercancel',end);track.addEventListener('lostpointercapture',end);update();
+  }
+  document.addEventListener('DOMContentLoaded',()=>{render();setupCarousel();new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})});
 })();

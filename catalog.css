@@ -9,3 +9,36 @@
 @media(max-width:850px){.catalog-intro{padding:48px 0 40px}.proxy-visual .visual-caption{left:6%;top:11%}.proxy-visual .visual-caption strong{font-size:1.8rem}.device-art{width:73%;right:-1%;bottom:3%}}
 @media(max-width:620px){.header nav.site-navigation{justify-content:center;gap:7px 18px;text-align:center}.catalog-intro{padding:38px 0 32px}.catalog-intro h1{font-size:clamp(2.5rem,10vw,3.8rem)}.apps-section{padding-top:38px}.app-install-grid{grid-template-columns:1fr;gap:16px}.visual-note{text-align:left}.proxy-visual .visual-caption strong{font-size:2rem}.app-requirements{margin-bottom:16px}.device-art{width:77%;right:-1%;bottom:6%}}
 @media(max-width:360px){.header nav.site-navigation{gap:7px 12px}.proxy-visual .visual-caption strong{font-size:1.7rem}.proxy-visual .visual-caption small{font-size:.55rem}.device-art{width:78%;bottom:7%}}
+
+/* One-row catalog: native horizontal scrolling, touch and keyboard accessible. */
+.app-carousel-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;color:var(--muted);font-size:.84rem}
+.app-carousel-controls[hidden]{display:none}
+.app-carousel-controls p{margin:0}
+.app-carousel-nav{display:flex;align-items:center;gap:9px;white-space:nowrap;flex-shrink:0}
+.app-carousel-count{font-variant-numeric:tabular-nums;margin-right:3px}
+.app-carousel-arrow{min-width:42px;min-height:42px;display:grid;place-items:center;line-height:1;font-size:1.35rem;font-weight:600;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--accent)}
+.app-carousel-arrow:not(:disabled):hover{background:var(--soft);border-color:var(--accent)}
+.app-carousel-arrow:disabled{opacity:.42;cursor:default}
+.apps-projects{display:flex;flex-flow:row nowrap;align-items:stretch;gap:22px;min-width:0;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:2px 2px 12px}
+.apps-projects>.app-card{flex:0 0 calc((100% - 22px)/2);min-width:0;scroll-snap-align:start}
+.apps-projects>.app-card:last-child{scroll-snap-align:end}
+.apps-projects:focus-visible{outline-offset:0}
+.apps-projects .app-card{cursor:grab}
+.apps-projects .app-card a,.apps-projects .app-card button{cursor:pointer}
+.apps-projects .app-card code{cursor:text}
+.apps-projects.is-dragging{scroll-snap-type:none;scroll-behavior:auto;user-select:none;cursor:grabbing}
+.apps-projects.is-dragging .app-card{cursor:grabbing}
+.catalog-macbook.macbook{left:auto;right:0;top:auto;bottom:8%;width:74%;z-index:2;transform:rotate(-4deg);filter:drop-shadow(0 13px 15px rgb(0 0 0 / .38))}
+.catalog-macbook .mac-display{display:block;position:relative;padding:0;overflow:hidden;background:#29214b;line-height:0}
+.catalog-mac-screen{width:100%;height:100%;display:block}
+@media(max-width:620px){
+ .apps-projects{gap:16px}
+ .apps-projects>.app-card{flex-basis:calc(100% - 24px)}
+ .apps-projects .app-info{padding:18px}
+ .apps-projects .project-visual{height:250px}
+ .app-carousel-controls{gap:6px;font-size:.75rem}
+ .app-carousel-arrow{min-width:39px;min-height:39px}
+ .app-carousel-nav{gap:6px}
+ .catalog-macbook.macbook{width:78%;bottom:10%}
+}
+@media(prefers-reduced-motion:reduce){.apps-projects{scroll-behavior:auto}}
