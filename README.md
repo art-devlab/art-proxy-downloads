@@ -27,6 +27,8 @@ macOS: откройте DMG и перетащите ART. Proxy в «Програ
 Check SHA-256 on the catalog or release pages before running or installing.  
 Сверяйте SHA-256 в каталоге или на страницах релизов перед запуском или установкой.
 
+[Оставить отзыв / Leave a review](https://t.me/ARTDEVELOPMENT/7) — комментарии под постом ART. / comments on the ART. review post.
+
 [Поддержать проект / Support the project](https://pay.cloudtips.ru/p/ebd40eec)
 
 Powered by the Flowseal / tg-ws-proxy engine (MIT). Independent project, not affiliated with Telegram.

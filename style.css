@@ -172,3 +172,6 @@ details p{margin:8px 0 0}
 .support-panel{background:var(--surface);padding:28px 40px}
 .support-panel h2{font-size:clamp(1.6rem,3vw,2.1rem)}
 @media(max-width:620px){.support-panel{padding:25px}.primary-contact{margin-bottom:16px}}
+
+/* Keep the feedback section separate, matching the support panel. */
+.support-before-review{margin-bottom:16px}
